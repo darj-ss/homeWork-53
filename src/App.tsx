@@ -1,13 +1,15 @@
 import { useState } from 'react'
-
 import './App.css'
+import AddTaskForm from './AddTaskForm/AddTaskForm.tsx'
+import Task from './Task/Task.tsx'
 
 const App = () => {
-  const [count, setCount] = useState(0)
+
 
   return (
     <>
-
+      <AddTaskForm/>
+        <Task text={"hello"}/>
     </>
   )
 }
