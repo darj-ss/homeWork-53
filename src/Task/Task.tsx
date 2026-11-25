@@ -2,6 +2,7 @@ import './Task.css'
 
 interface Props {
     text: string
+    id: string
 }
 
 const Task = (props: Props) => {

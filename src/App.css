@@ -1,0 +1,12 @@
+.app-wrapper {
+    margin-top: 50px;
+    padding: 18px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--bg);
+}
+.tasks-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

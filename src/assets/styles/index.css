@@ -2,7 +2,8 @@
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
-  --border: #6b6375;
+  --main-bg: #EDEDED;
+  --border: #E1E1E1;
   --accent: #000;
   --white: #fff;
   --shadow:
@@ -13,7 +14,7 @@
 
   font: 18px/145% var(--sans);
 
-  background: var(--bg);
+  background: var(--main-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
