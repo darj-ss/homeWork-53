@@ -1,15 +1,21 @@
 import './Task.css'
+import type {MouseEventHandler} from "react";
 
 interface Props {
-    text: string
-    id: string
+    text: string;
+    id: string;
+    onRemove: MouseEventHandler;
 }
 
 const Task = (props: Props) => {
+    const { text, onRemove } = props;
+
     return (
         <div className="task">
-            <p className="task-text">{props.text}</p>
-            <button type="button" className="btn">Delete</button>
+            <p className="task-text">{ text }</p>
+            <button type="button"
+                    onClick={ onRemove }
+                    className="btn">Delete</button>
         </div>
     )
 };
