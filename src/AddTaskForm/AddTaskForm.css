@@ -4,14 +4,27 @@
     border-radius: 6px;
     height: stretch;
     font-size: 16px;
+    outline: transparent;
+}
+.task-input:invalid {
+    border: 1px solid crimson;
 }
 .task-form {
+    color: var(--text);
+}
+.input-wrap {
     display: grid;
     align-items: center;
     grid-template-columns: 1fr auto;
     gap: 20px;
-    color: var(--text);
     margin-bottom: 40px;
+}
+.input-label {
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 10px;
+    width: 100%;
+    display: inline-block;
 }
 .btn {
     cursor: pointer;
@@ -21,4 +34,11 @@
     border-radius: 6px;
     padding: 12px;
     font-size: 16px;
+    transition: transform 0.2s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+}
+.btn:active {
+    transform: translateY(2px);
 }

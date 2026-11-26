@@ -1,6 +1,6 @@
 import './AddTaskForm.css'
 import React from "react";
-//import Task from '../Task/Task.tsx'
+
 import type {ChangeEventHandler} from "react";
 
 interface Props {
@@ -14,13 +14,18 @@ const AddTaskForm = (props: Props) => {
 
     return (
         <form className="task-form" onSubmit={ onAddTask }>
-            <input type='text'
-                   placeholder='Enter something...'
-                   className="task-input"
-                   id="task-input"
-                   value={ currentTask }
-                   onChange={ onChangeTask }/>
-            <button type="submit" className="btn">Add Task</button>
+            <label htmlFor="task-input" className="input-label">New task:</label>
+            <div className="input-wrap">
+                <input type='text'
+                       placeholder='Enter something...'
+                       className="task-input"
+                       id="task-input"
+                       value={ currentTask }
+                       onChange={ onChangeTask }
+                       required/>
+                <button type="submit" className="btn">Add Task</button>
+            </div>
+
         </form>
     )
 };

@@ -17,26 +17,21 @@ const [tasks, setTasks] = useState<TaskItem[]>(
         { text:"call my boyfriend", id:crypto.randomUUID() }
     ]
 );
-const [currentTask, setCurrentTask] = useState<TaskItem>({
-    text: "",
-    id: ""
-});
+const [currentTask, setCurrentTask] = useState<string>('');
 
 const changeTask = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newTask = { text: e.currentTarget.value, id: "" }
+    const newTask = e.currentTarget.value;
     setCurrentTask(newTask);
 };
 
 const addTask =  (e: React.SubmitEvent<HTMLFormElement>)=> {
     e.preventDefault();
-    if (!currentTask.text.trim()) { return }
+    if (!currentTask.trim()) { return }
 
-    const taskToAdd = {...currentTask};
-    taskToAdd.id = crypto.randomUUID();
-    const copyTasks: TaskItem[] = [...tasks, taskToAdd];
-    setTasks(copyTasks);
+    const taskToAdd = { text: currentTask.trim(), id:crypto.randomUUID() };
+    setTasks(prevState => [...prevState, taskToAdd]);
 
-    setCurrentTask({ text: "", id: ""});
+    setCurrentTask('');
 };
 
 const taskRemove = (id: string) => {
@@ -45,7 +40,7 @@ const taskRemove = (id: string) => {
 
   return (
     <section className="app-wrapper">
-      <AddTaskForm currentTask={currentTask.text}
+      <AddTaskForm currentTask={currentTask}
                    onChangeTask={ e => changeTask(e) }
                    onAddTask={ e => addTask(e) }/>
         <div className="tasks-wrapper">
