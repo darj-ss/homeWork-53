@@ -10,14 +10,23 @@ interface TaskItem {
     isDone: boolean;
 }
 
+const DEFAULT_TASKS: TaskItem[] = [
+    { text:"doing homeWork", id:crypto.randomUUID(), isDone: false },
+    { text:"to call my friend", id:crypto.randomUUID(), isDone: true },
+    { text:"read a book", id:crypto.randomUUID(), isDone: false }
+]
+const STORAGE_KEY = 'task';
+
+const getInitialTasks = () : TaskItem[] => {
+    try {
+        const savedTasks: string | null = localStorage.getItem(STORAGE_KEY);
+        if (!savedTasks) { return DEFAULT_TASKS }
+        return JSON.parse(savedTasks);
+    } catch { return DEFAULT_TASKS }
+}
 const App = () => {
 
-    const [tasks, setTasks] = useState<TaskItem[]>(
-        [
-            { text:"doing homeWork", id:crypto.randomUUID(), isDone: false },
-            { text:"to call my boyfriend", id:crypto.randomUUID(), isDone: true },
-        ]
-    );
+    const [tasks, setTasks] = useState<TaskItem[]>(getInitialTasks);
     const [currentTask, setCurrentTask] = useState<string>('');
 
     const changeTask = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,27 +39,34 @@ const App = () => {
         if (!currentTask.trim()) { return }
 
         const taskToAdd = { text: currentTask.trim(), id:crypto.randomUUID(), isDone: false };
-        setTasks(prevState => [...prevState, taskToAdd]);
+        const updatedTasks = [...tasks, taskToAdd];
 
+        setTasks(updatedTasks);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTasks));
         setCurrentTask('');
     };
 
     const taskRemove = (id: string) => {
-        setTasks(prevState => prevState.filter((task) => task.id !== id));
+        const updatedTasks = tasks.filter(task => task.id !== id);
+        setTasks(updatedTasks);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTasks));
     };
 
     const taskToggle = (id:string, isDone: boolean) => {
-        setTasks(prevState => prevState.map((task) => {
+        const updatedTasks = tasks.map((task) => {
             if (id === task.id) {
                 return {...task, isDone};
             } else {
                 return task;
             }
-        }))
+        });
+        setTasks(updatedTasks);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTasks));
     };
 
   return (
     <section className="app-wrapper">
+      <h2 className="secondary-title">ToDo List</h2>
       <AddTaskForm currentTask={currentTask}
                    onChangeTask={ (e: React.ChangeEvent<HTMLInputElement>) => changeTask(e) }
                    onAddTask={ (e: React.SubmitEvent<HTMLFormElement>) => addTask(e) }/>

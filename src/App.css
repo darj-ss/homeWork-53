@@ -10,3 +10,6 @@
     flex-direction: column;
     gap: 10px;
 }
+.secondary-title {
+    text-align: left;
+}
