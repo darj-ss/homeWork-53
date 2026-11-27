@@ -6,3 +6,17 @@
     padding: 8px 12px;
     border-radius: 6px;
 }
+.checkbox {
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--border);
+}
+.btns-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.task-done {
+    text-decoration: line-through;
+}

@@ -1,22 +1,31 @@
 import './Task.css'
 
-import type {MouseEventHandler} from "react";
+import type {MouseEventHandler, ChangeEventHandler} from "react";
 
 interface Props {
     text: string;
     id: string;
     onRemove: MouseEventHandler;
+    isDone: boolean;
+    onToggle: ChangeEventHandler<HTMLInputElement>;
 }
 
 const Task = (props: Props) => {
-    const { text, onRemove } = props;
+    const { text, isDone, onToggle, onRemove } = props;
 
     return (
-        <div className="task">
+        <div className={`task ${ isDone ? 'task-done' : '' }`}>
             <p className="task-text">{ text }</p>
-            <button type="button"
-                    onClick={onRemove}
-                    className="btn"><TrashIcon/></button>
+            <div className="btns-wrap">
+                <input type="checkbox"
+                       className="checkbox"
+                       checked={ isDone }
+                       onChange={ onToggle }/>
+                <button type="button"
+                        onClick={ onRemove }
+                        className="btn"><TrashIcon/></button>
+            </div>
+
         </div>
     )
 };
